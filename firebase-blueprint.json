@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private Google-authenticated user profile document stored per UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified Google account email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "User display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Profile avatar URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "UserSyncState": {
+      "title": "User Learning Sync State",
+      "description": "Cross-device synced Kanji ticks, Anki SRS schedule, custom words, and theme preference.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID matching parent /users/{userId}."
+        },
+        "learnedChars": {
+          "type": "array",
+          "description": "Ticked/learned Kanji character list (max 700)."
+        },
+        "srsMap": {
+          "type": "object",
+          "description": "Map of Kanji character to Anki SM-2 repetition record (max 700)."
+        },
+        "customWords": {
+          "type": "array",
+          "description": "User-saved compound words list (max 200)."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "maxLength": 10,
+          "description": "Preferred UI theme."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last sync timestamp."
+        }
+      },
+      "required": ["uid", "learnedChars", "srsMap", "customWords", "theme", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/sync/{docId}": {
+      "schema": { "$ref": "#/entities/UserSyncState" },
+      "description": "User's synced learning progress document (`state`) under parent user profile."
+    }
+  }
+}

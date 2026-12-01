@@ -1,0 +1,15 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kk-seal" x1="48" y1="48" x2="464" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F242D" />
+      <stop offset="100%" stop-color="#111318" />
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="120" fill="url(#kk-seal)" />
+  <rect x="56" y="56" width="400" height="400" rx="96" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="10" />
+  <path d="M148 174H364" stroke="#FFFDF9" stroke-width="34" stroke-linecap="round" />
+  <path d="M256 122V380" stroke="#FFFDF9" stroke-width="34" stroke-linecap="round" />
+  <path d="M168 264H344" stroke="#FFFDF9" stroke-width="30" stroke-linecap="round" />
+  <path d="M148 378C190 354 226 320 256 280C286 320 322 354 364 378" stroke="#FFFDF9" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="378" cy="134" r="32" fill="#3B82F6" />
+</svg>

@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: "Lora", Georgia, Cambria, serif;
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #F5EDE0;
+    background-image: linear-gradient(180deg, #F8F2E6 0%, #F2E8D8 100%);
+    background-attachment: fixed;
+    color: #181A1F;
+  }
+
+  html.dark body {
+    background-color: #640D14;
+    background-image:
+      radial-gradient(circle at 18% 10%, rgba(164, 24, 38, 0.42) 0%, transparent 48%),
+      radial-gradient(circle at 85% 85%, rgba(130, 14, 24, 0.35) 0%, transparent 50%),
+      linear-gradient(160deg, #640D14 0%, #46080D 52%, #260306 100%);
+    background-attachment: fixed;
+    color: #FBF7F7;
+  }
+}
+
+/* Smooth GPU-composited Light <-> Dark crossfade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: normal;
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+@layer utilities {
+  .hero-stroke-accent {
+    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 52%, #0F172A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  html.dark .hero-stroke-accent {
+    background: linear-gradient(135deg, #FFFDF9 0%, #FECDD3 55%, #FB7185 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .surface-card {
+    background-color: #FFFDF9;
+    border: 1px solid #DDD2C0;
+    box-shadow:
+      0 22px 44px -14px rgba(56, 40, 20, 0.14),
+      0 10px 20px -8px rgba(56, 40, 20, 0.08),
+      0 2px 5px rgba(56, 40, 20, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms ease;
+  }
+
+  html.dark .surface-card {
+    background: linear-gradient(160deg, #25080B 0%, #170507 100%);
+    border: 1px solid rgba(255, 118, 128, 0.24);
+    box-shadow:
+      0 22px 44px -14px rgba(10, 0, 2, 0.72),
+      0 10px 20px -8px rgba(10, 0, 2, 0.52),
+      0 2px 5px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 175, 180, 0.12);
+  }
+
+  .kanji-card-idle {
+    contain: layout style;
+    background-color: #FFFDF9;
+    border-color: #DDD2C0;
+    box-shadow:
+      0 14px 30px -10px rgba(56, 40, 20, 0.13),
+      0 6px 12px -4px rgba(56, 40, 20, 0.07),
+      0 1px 3px rgba(56, 40, 20, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms ease;
+  }
+
+  .kanji-card-idle:hover {
+    transform: translateY(-2px);
+    background-color: #FFFFFF;
+    border-color: #60A5FA;
+    box-shadow:
+      0 20px 36px -10px rgba(37, 99, 235, 0.2),
+      0 8px 16px -6px rgba(56, 40, 20, 0.1),
+      0 2px 5px rgba(37, 99, 235, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  html.dark .kanji-card-idle {
+    background: linear-gradient(160deg, #28090D 0%, #190508 100%);
+    border-color: rgba(255, 120, 130, 0.24);
+    box-shadow:
+      0 14px 30px -10px rgba(10, 0, 2, 0.68),
+      0 6px 12px -4px rgba(10, 0, 2, 0.48),
+      0 1px 3px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 175, 180, 0.1);
+  }
+
+  html.dark .kanji-card-idle:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(160deg, #3A0D13 0%, #22070A 100%);
+    border-color: #F87171;
+    box-shadow:
+      0 20px 36px -10px rgba(239, 68, 68, 0.34),
+      0 8px 16px -6px rgba(10, 0, 2, 0.56),
+      0 2px 5px rgba(239, 68, 68, 0.2),
+      inset 0 1px 0 rgba(255, 195, 200, 0.16);
+  }
+
+  .kanji-card-glow {
+    contain: layout style;
+    background: linear-gradient(155deg, #F5F9FF 0%, #E3EEFF 100%);
+    border-color: #2563EB;
+    box-shadow:
+      0 18px 36px -8px rgba(37, 99, 235, 0.34),
+      0 8px 16px -6px rgba(37, 99, 235, 0.2),
+      0 0 0 1.5px rgba(59, 130, 246, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms ease;
+  }
+
+  .kanji-card-glow:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(155deg, #F8FBFF 0%, #D9E8FF 100%);
+    border-color: #1D4ED8;
+    box-shadow:
+      0 22px 42px -8px rgba(37, 99, 235, 0.42),
+      0 10px 18px -6px rgba(37, 99, 235, 0.24),
+      0 0 0 2px rgba(37, 99, 235, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  html.dark .kanji-card-glow {
+    background: linear-gradient(155deg, #9E1624 0%, #640D14 55%, #46080E 100%);
+    border-color: #FB7185;
+    box-shadow:
+      0 18px 36px -8px rgba(244, 63, 94, 0.44),
+      0 8px 16px -6px rgba(10, 0, 2, 0.56),
+      0 0 0 1.5px rgba(251, 113, 133, 0.35),
+      inset 0 1px 0 rgba(255, 210, 214, 0.26);
+  }
+
+  html.dark .kanji-card-glow:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(155deg, #B51B2A 0%, #751018 55%, #510A11 100%);
+    border-color: #FDA4AF;
+    box-shadow:
+      0 22px 42px -8px rgba(251, 113, 133, 0.5),
+      0 10px 18px -6px rgba(10, 0, 2, 0.6),
+      0 0 0 2px rgba(253, 164, 175, 0.42),
+      inset 0 1px 0 rgba(255, 224, 226, 0.32);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  .surface-card,
+  .kanji-card-idle,
+  .kanji-card-glow {
+    transition: none;
+  }
+  .kanji-card-idle:hover,
+  .kanji-card-glow:hover {
+    transform: none;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-jp {
+  font-family: var(--font-jp);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

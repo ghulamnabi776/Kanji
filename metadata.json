@@ -1,0 +1,8 @@
+{
+  "name": "KanjiKaku",
+  "description": "650 JLPT N5 to N3 Kanji dictionary with interactive stroke order, Onyomi and Kunyomi readings, two-Kanji compound search, and custom word builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
